@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:,">
+<title>Lift Off: the flight to Japan</title>
+<meta name="description" content="Lift Off, a group trip planner where nobody has to say their budget out loud. A ten-stop pitch round a night-side Earth.">
+<link rel="preload" href="earth.bin" as="fetch" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="boot">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="veil" aria-hidden="true"></div>
+
+<div id="marks" aria-hidden="true">
+  <svg id="leads"></svg>
+  <div id="here"><span class="dot"></span><span class="tag"></span></div>
+  <div id="carl"><span class="tag">Carleton</span></div>
+</div>
+<div id="pins" role="group" aria-label="Stops on the globe"></div>
+
+<header id="top">
+  <div class="logo">Lift <span class="fire">Off</span></div>
+  <p id="readout" class="mono" aria-live="polite"></p>
+</header>
+
+<main id="cards">
+<article class="card cover" data-stop="0" aria-labelledby="h1">
+  <div class="stub" aria-hidden="true"><span>Ottawa to Tokyo · 10 stops</span><svg viewBox="0 0 24 24"><path d="M2.5 13.5 21 9c.8-.2 1.2.8.4 1.2L5 18l-2.5-4.5Zm4-1 -2.6-5 2-.5 4.6 4.3"/></svg></div>
+  <div class="body">
+    <p class="label">Lift Off · Group trips · Private budgets</p>
+    <h1 id="h1">One trip everyone can <em>afford.</em></h1>
+    <p>A group trip planner where nobody has to say their budget out loud.</p>
+    <p class="small">lift-off.tech</p>
+  </div>
+</article>
+
+<article class="card" data-stop="1" aria-labelledby="h2">
+  <figure class="photo"><img alt="Toronto skyline" data-src="photos/toronto.jpg" width="880" height="495"><figcaption>Photo: Peter_Glyn, CC0, <a href="https://commons.wikimedia.org/wiki/File:Toronto_Skyline,_Ontario_Canada.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">The problem</p>
+    <h2 id="h2">Group trips stall on the money nobody wants to say out loud.</h2>
+    <p>Three months into planning a trip to Japan with three friends, all we had settled was the country and the climbing.</p>
+    <p class="small">Source: Christian Chan’s own trip.</p>
+  </div>
+</article>
+
+<article class="card" data-stop="2" aria-labelledby="h3">
+  <figure class="photo"><img alt="City of London skyline" data-src="photos/london.jpg" width="880" height="495"><figcaption>Photo: Colin and Kim Hansen, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:City_of_London_skyline_from_London_City_Hall_-_Sept_2015_-_Crop_Aligned.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">The idea</p>
+    <h2 id="h3">Each friend sets a limit in private. Lift Off shows only the trips that fit everyone.</h2>
+    <p>Nobody sees whose limit it was.</p>
+  </div>
+</article>
+
+<article class="card" data-stop="3" aria-labelledby="h4">
+  <figure class="photo"><img alt="Vancouver skyline" data-src="photos/vancouver.jpg" width="880" height="495"><figcaption>Photo: Quintin Soloviev, CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Skyline_of_Vancouver,_Canada.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">How it works</p>
+    <h2 id="h4">Three steps. No awkward money talk.</h2>
+    <ol class="steps">
+      <li><b>01</b><span>Open a room, share the link.</span></li>
+      <li><b>02</b><span>Everyone seals their limits.</span></li>
+      <li><b>03</b><span>See only trips that fit all. Vote, and the trip is decided.</span></li>
+    </ol>
+  </div>
+</article>
+
+<article class="card" data-stop="4" aria-labelledby="h5">
+  <figure class="photo"><img alt="Honolulu skyline" data-src="photos/honolulu.jpg" width="880" height="495"><figcaption>Photo: IAU/B. Tafreshi (twanight.org), CC BY 4.0, <a href="https://commons.wikimedia.org/wiki/File:Honolulu_skyline_(iauga15-d2-14).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">Live today</p>
+    <h2 id="h5">It works today, at lift-off.tech.</h2>
+    <p>Rooms, private details, voting, the final plan page. A demo room with no account. 277 destinations, 3,245 airports.</p>
+    <p class="small">Not live yet: prices are sample and estimated. Payment is not built.</p>
+  </div>
+</article>
+
+<article class="card" data-stop="5" aria-labelledby="h6">
+  <figure class="photo"><img alt="Taipei skyline" data-src="photos/taipei.jpg" width="880" height="495"><figcaption>Photo: 毛貓大少爺, CC BY-SA 2.0, <a href="https://commons.wikimedia.org/wiki/File:Taipei_Skyline_2022.06.29.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">What early testers said</p>
+    <h2 id="h6">Over 25 early testers have tried it.</h2>
+    <p>Through the form or in conversation. Most liked the idea; almost everyone wants to see it finished and would come back.</p>
+    <div class="tiles">
+      <div class="tile"><div class="v gold">4.7 of 5</div><div class="c">Overall rating</div></div>
+      <div class="tile"><div class="v">7 of 7</div><div class="c">Would recommend</div></div>
+      <p class="blank">[ BLANK: counted real users ]</p>
+    </div>
+    <p class="small">First form, 7 answers. Reached by the team, so not a neutral sample.</p>
+  </div>
+</article>
+
+<article class="card" data-stop="6" aria-labelledby="h7">
+  <figure class="photo"><img alt="Seoul skyline from Hangang Park" data-src="photos/seoul.jpg" width="880" height="495"><figcaption>Photo: Bohao Zhao, CC BY 3.0, <a href="https://commons.wikimedia.org/wiki/File:%EC%97%AC%EC%9D%98%EB%8F%84%EC%97%90%EC%84%9C_%EC%84%9C%EC%9A%B8%EC%9D%98_%EC%8A%A4%EC%B9%B4%EC%9D%B4_%EB%9D%BC%EC%9D%B8_Seoul_Skyline_from_Hangang_Park_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">Who it is for, and how it could earn</p>
+    <h2 id="h7">For people in their late teens and twenties, new to planning travel.</h2>
+    <p class="small">Planned pricing, not live; figures not final. Host pays, friends join free.</p>
+    <div class="tiles">
+      <div class="tile"><div class="v">$3</div><div class="c">Basic</div></div>
+      <div class="tile pick"><div class="v">$8</div><div class="c">Group</div></div>
+      <div class="tile"><div class="v">$20</div><div class="c">Premium</div></div>
+    </div>
+    <p class="small">Second form: 4 of 5 said $5 to $10 is fair.</p>
+  </div>
+</article>
+
+<article class="card" data-stop="7" aria-labelledby="h8">
+  <figure class="photo"><img alt="Osaka from the Umeda Sky Building" data-src="photos/osaka.jpg" width="880" height="495"><figcaption>Photo: Zairon, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Osaka_Umeda_Sky_Building_Panoramablick_05.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">What is next</p>
+    <h2 id="h8">Picking the place is only the first argument.</h2>
+    <p>Planned: live prices, more than one city, booking from the room, room fees.</p>
+    <p class="small">Also planned: Lift Off Lite, a phone app for the room chat.</p>
+  </div>
+</article>
+
+<article class="card" data-stop="8" aria-labelledby="h9">
+  <figure class="photo"><img alt="Kyoto skyline" data-src="photos/kyoto.jpg" width="880" height="495"><figcaption>Photo: Reginald Pentinlo, CC BY 2.0, <a href="https://commons.wikimedia.org/wiki/File:Kyoto_Skyline_-_Pentinlo.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">The team</p>
+    <h2 id="h9">Continued by two of the four who started it.</h2>
+    <p>Christian Chan, Co-founder, Project and Management Lead. Austin Chapin, Co-founder, Hosting and Infrastructure Lead. Jack Goodwin, Head of Marketing and Socials. Nicholas Chapin, Developer.</p>
+    <p class="small">Began at Dev 2.0 with Jenny Dang and Salma Hilali.</p>
+  </div>
+</article>
+
+<article class="card" data-stop="9" aria-labelledby="h10">
+  <figure class="photo"><img alt="Tokyo Skytree and the Asahi building at blue hour" class="night" data-src="photos/tokyo.jpg" width="880" height="351" style="object-position:30% 50%"><figcaption>Photo: Basile Morin, CC BY-SA 4.0, <a href="https://commons.wikimedia.org/wiki/File:Asahi_Breweries_headquarters_building_with_the_Asahi_Flame_and_Skytree_at_blue_hour_with_full_moon,_Sumida-ku,_Tokyo,_Japan.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>, cropped and resized</figcaption></figure>
+  <div class="body">
+    <p class="label">The ask</p>
+    <h2 id="h10">What stops us today is <em>cost,</em> not code.</h2>
+    <p>The grant pays for live flight and stay data, AI and hosting as use grows, and reaching student groups.</p>
+    <p class="blank">[ BLANK: amount asked ]</p>
+  </div>
+</article>
+</main>
+
+<nav id="bar" aria-label="Tour">
+  <button id="back" class="chip" type="button" aria-label="Back">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Back</span>
+  </button>
+  <div id="route"><ol id="dots" aria-label="Progress"></ol><p id="cap" class="mono" aria-hidden="true"></p></div>
+  <button id="next" class="solid" type="button"><span>Next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+  <button id="globe" class="chip" type="button" aria-label="All stops on the globe">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/></svg><span>Globe</span>
+  </button>
+  <button id="restart" class="solid" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.5-3.6M3 2.5V5h2.5"/></svg><span>Restart the tour</span></button>
+</nav>
+<p id="hint" class="mono">Drag to turn the globe · tap a stop to open it</p>
+
+<p id="credit" class="mono">Earth textures: Solar System Scope, CC BY 4.0</p>
+<noscript><p style="position:fixed;top:40%;left:0;right:0;text-align:center;color:#fff">This pitch needs JavaScript.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>
