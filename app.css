@@ -1,5 +1,5 @@
 /* Values from the site's altitude.css (worktree wip-notice-02c568, read only): colours, smoked glass, type. */
-@font-face { font-family: 'Fraunces'; src: url(fonts/fraunces-latin-opsz-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Literata'; src: url(fonts/literata-latin-opsz-normal.woff2) format('woff2'); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: 'Geist'; src: url(fonts/geist-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'Geist Mono'; src: url(fonts/geist-mono-latin-wght-normal.woff2) format('woff2'); font-weight: 100 900; font-display: swap; }
 
@@ -9,7 +9,7 @@
   --t1: #fff7ee; --t2: rgba(255,242,228,.80); --t3: rgba(255,238,220,.60);
   --hair: rgba(255,236,216,.12);
   --sans: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --display: 'Literata', Georgia, 'Times New Roman', serif;
   --mono: 'Geist Mono', ui-monospace, Consolas, monospace;
   --ease-out: cubic-bezier(.2,.7,.2,1);
   --side: max(32px, 4.5vw);
@@ -35,8 +35,10 @@ body.explore #gl:active { cursor: grabbing; }
 .fire { background: var(--fire-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 #readout { color: var(--t2); text-align: right; text-shadow: 0 1px 6px #000, 0 0 12px #000; padding: 5px 10px; margin-right: -10px; border-radius: 8px;
   background: rgba(6,6,7,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
-#credit { position: fixed; right: calc(var(--side) - 10px); bottom: 20px; padding: 5px 10px; border-radius: 8px; font-size: 10.5px; letter-spacing: .08em; color: var(--t3); pointer-events: none;
+#credit, #keys { position: fixed; right: calc(var(--side) - 10px); bottom: 20px; padding: 5px 10px; border-radius: 8px; font-size: 10.5px; letter-spacing: .08em; color: var(--t3); pointer-events: none;
   background: rgba(8,8,9,.62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+#keys { display: none; bottom: 54px; color: var(--t2); }
+@media (hover: hover) and (min-width: 761px) { #keys { display: block; } } /* keyboard users only; phones swipe */
 
 /* ——— the cards: smoked glass, the site's denser journey version ——— */
 #cards { position: fixed; left: var(--side); top: 50%; width: var(--cardw); transform: translateY(-50%); display: grid; pointer-events: none; }
@@ -64,7 +66,7 @@ body.explore #gl:active { cursor: grabbing; }
 .card p { margin: 0 0 12px; color: var(--t2); line-height: 1.5; }
 .card p:last-child { margin-bottom: 0; }
 .label { font: 500 12px/1.4 var(--mono) !important; letter-spacing: .14em; text-transform: uppercase; color: var(--gold) !important; margin: 0 0 14px !important; }
-.card h1, .card h2 { font: 400 32px/1.12 var(--display); letter-spacing: -.02em; font-optical-sizing: auto; margin: 0 0 16px; text-wrap: balance; color: var(--t1); text-shadow: 0 0 40px rgba(255,201,138,.18); }
+.card h1, .card h2 { font: 500 32px/1.12 var(--display); letter-spacing: -.02em; font-optical-sizing: auto; margin: 0 0 16px; text-wrap: balance; color: var(--t1); text-shadow: 0 0 40px rgba(255,201,138,.18); }
 .card.cover h1 { font-size: 46px; line-height: 1.05; margin-bottom: 16px; }
 .card em { font-style: normal; background: var(--fire-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .05em; }
 .card .small { font-size: 13.5px; color: rgba(255,238,220,.68); }
@@ -74,7 +76,7 @@ body.explore #gl:active { cursor: grabbing; }
 .tiles { display: flex; gap: 10px; margin: 0 0 14px; }
 .tile { flex: 1; border-radius: 14px; padding: 12px 14px; background: rgba(255,236,216,.04); box-shadow: inset 0 0 0 1px rgba(255,236,216,.16); }
 .tile.pick { box-shadow: inset 0 0 0 1.5px var(--gold); }
-.tile .v { font: 400 30px/1.05 var(--display); letter-spacing: -.02em; font-variant-numeric: lining-nums; color: var(--t1); }
+.tile .v { font: 500 30px/1.05 var(--display); letter-spacing: -.02em; font-variant-numeric: lining-nums; color: var(--t1); }
 .tile .v.gold, .tile.pick .v { color: var(--gold); }
 .tile .c { font: 500 11px/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,238,220,.7); margin-top: 6px; }
 .blank { display: inline-block; font: 500 12.5px/1.3 var(--mono) !important; letter-spacing: .06em; color: var(--gold) !important; border: 1.5px dashed var(--gold); border-radius: 10px; padding: 8px 12px; margin-top: 14px !important; }
